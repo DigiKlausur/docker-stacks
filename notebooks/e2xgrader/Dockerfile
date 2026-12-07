@@ -50,7 +50,8 @@ COPY requirements/base.txt /tmp/base_requirements.txt
 RUN uv pip install -r /tmp/base_requirements.txt && \
     python -m java_syntax_kernel.install --sys-prefix
 
-# Install e2xgrader
+# Install e2xgrader. Building from the repo runs npm (hatch-jupyter-builder), so
+# Node goes into a throwaway env that is removed in the same layer: never shipped.
 RUN if [ "$FROM_REPO" = "false" ] && [ -z "$E2XGRADER_VERSION" ]; then \
         echo "Installing e2xgrader from default source..."; \
         uv pip install e2xgrader; \
@@ -59,7 +60,10 @@ RUN if [ "$FROM_REPO" = "false" ] && [ -z "$E2XGRADER_VERSION" ]; then \
         uv pip install e2xgrader=="$E2XGRADER_VERSION"; \
     elif [ "$FROM_REPO" = "true" ]; then \
         echo "Installing e2xgrader from GitHub repository: https://github.com/DigiKlausur/e2xgrader.git@$E2XGRADER_BRANCH"; \
-        uv pip install git+https://github.com/DigiKlausur/e2xgrader.git@"${E2XGRADER_BRANCH}"; \
+        mamba create -y -p /tmp/node nodejs && \
+        PATH="/tmp/node/bin:$PATH" uv pip install git+https://github.com/DigiKlausur/e2xgrader.git@"${E2XGRADER_BRANCH}" && \
+        rm -rf /tmp/node && \
+        mamba clean -afy; \
     fi
 
 USER root
