@@ -8,9 +8,9 @@ ARG IMAGE_SOURCE
 # ------------------------------------ #
 FROM $IMAGE_SOURCE AS base
 ARG IMAGE_SOURCE
-ARG FROM_REPO=false
+ARG FROM_REPO=true
 ARG E2XGRADER_VERSION="0.4.0rc0"
-ARG E2XGRADER_BRANCH="main"
+ARG E2XGRADER_BRANCH="fix/submission-exporter-template"
 
 LABEL maintainer="e2x project H-BRS <e2x@inf.h-brs.de>"
 LABEL org.opencontainers.image.title="e2xgrader-notebook"
