@@ -20,7 +20,7 @@ What an image adds is described in its folder under [`notebooks/images`](noteboo
 
 <!-- tree:start (output of `python scripts/image_builder tree`) -->
 ```
-quay.io/jupyter/minimal-notebook:notebook-7.6.5
+quay.io/jupyter/minimal-notebook:notebook-7.6.5@sha256:b97cc9adde649c3b7b8209f4aa17996b7ec0df8b5424f22aae50ce1329d900c8
 └── minimal-notebook [e2x]
     ├── bi-notebook [e2x]
     ├── bidata-notebook [e2x]
