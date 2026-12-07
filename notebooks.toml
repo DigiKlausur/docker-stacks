@@ -71,7 +71,9 @@ parent_tag = "test"
 # ============================================================================ #
 
 [images.minimal-notebook]
-base = "quay.io/jupyter/minimal-notebook:notebook-7.6.5"
+# Pinned by digest: upstream re-pushes this tag, and builds from 2026-11-30 on
+# break our `mamba install --freeze-installed gh graphviz` (libgd/icu conflict).
+base = "quay.io/jupyter/minimal-notebook:notebook-7.6.5@sha256:b97cc9adde649c3b7b8209f4aa17996b7ec0df8b5424f22aae50ce1329d900c8"
 e2x  = true
 
 [images.bi-notebook]
